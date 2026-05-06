@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium PK Shootout</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="game-container">
+    <!-- UI Layer -->
+    <div id="ui-layer">
+      <!-- Scoreboard with Glassmorphism -->
+      <div id="scoreboard">
+        <div class="team player-team">
+          <div class="team-name">YOU</div>
+          <div class="score" id="player-score">0</div>
+        </div>
+        <div class="round-info">
+          <div id="turn-indicator">YOUR TURN (KICK)</div>
+          <div id="round-indicator">ROUND 1 / 5</div>
+        </div>
+        <div class="team cpu-team">
+          <div class="score" id="cpu-score">0</div>
+          <div class="team-name">CPU</div>
+        </div>
+      </div>
+      
+      <!-- Shootout History -->
+      <div id="history-board">
+        <div class="history-label">YOU</div>
+        <div id="player-history" class="history-row">
+          <div class="dot" data-round="1"></div>
+          <div class="dot" data-round="2"></div>
+          <div class="dot" data-round="3"></div>
+          <div class="dot" data-round="4"></div>
+          <div class="dot" data-round="5"></div>
+        </div>
+        <div id="cpu-history" class="history-row">
+          <div class="dot" data-round="1"></div>
+          <div class="dot" data-round="2"></div>
+          <div class="dot" data-round="3"></div>
+          <div class="dot" data-round="4"></div>
+          <div class="dot" data-round="5"></div>
+        </div>
+        <div class="history-label">CPU</div>
+      </div>
+
+      <!-- Result Message -->
+      <div id="message-overlay" class="hidden">
+        <h1 id="result-message">GOAL!</h1>
+        <button id="next-btn">Next</button>
+      </div>
+      
+      <!-- Start Overlay -->
+      <div id="start-overlay">
+        <h1>PK SHOOTOUT</h1>
+        <p>You vs CPU (5 Rounds)</p>
+        <button id="start-btn">START GAME</button>
+      </div>
+    </div>
+    
+    <!-- Game Scene Layer -->
+    <div id="scene-layer">
+      <!-- Background handled in CSS -->
+      
+      <!-- Goal Net Areas (Clickable Grid) -->
+      <div id="goal-net">
+        <div class="target-area" data-area="top-left"></div>
+        <div class="target-area" data-area="top-center"></div>
+        <div class="target-area" data-area="top-right"></div>
+        <div class="target-area" data-area="bottom-left"></div>
+        <div class="target-area" data-area="bottom-center"></div>
+        <div class="target-area" data-area="bottom-right"></div>
+      </div>
+      
+      <!-- Entities -->
+      <div id="goalkeeper"></div>
+      <div id="ball"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
